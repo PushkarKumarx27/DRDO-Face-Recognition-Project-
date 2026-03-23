@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Detection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        #videoElement {
+            width: 80%;
+            height: auto;
+            border: 2px solid #ddd;
+            margin: 20px auto;
+        }
+        #faceCount {
+            font-size: 1.5em;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Face Detection with Flask and OpenCV</h1>
+    <div>
+        <img id="videoElement" src="{{ url_for('video_feed') }}">
+    </div>
+    <div id="faceCount">People Count: 0</div>
+    
+    <script>
+        async function fetchFaceCount() {
+            const response = await fetch('/face_count');
+            const data = await response.json();
+            document.getElementById('faceCount').innerText = 'People Count: ' + data.count;
+        }
+
+        setInterval(fetchFaceCount, 1000);
+    </script>
+</body>
+</html>
